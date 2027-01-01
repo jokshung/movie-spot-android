@@ -12,7 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Generate Manifest, Icon & MainActivity
+      - name: Generate Manifest, Icon & Fullscreen MainActivity
         run: |
           NS=$(printf '%s://%s.%s.%s/apk/res/android' 'http' 'schemas' 'android' 'com')
           AAPT=$(printf '%s://%s.%s.%s/aapt' 'http' 'schemas' 'android' 'com')
@@ -59,6 +59,7 @@ jobs:
                   android:label="Movie-Spot Cinema"
                   android:icon="@drawable/ic_launcher"
                   android:roundIcon="@drawable/ic_launcher"
+                  android:hardwareAccelerated="true"
                   android:usesCleartextTraffic="true"
                   android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
                   <activity
@@ -79,10 +80,14 @@ jobs:
 
           import android.app.Activity;
           import android.content.Context;
+          import android.graphics.Color;
           import android.net.ConnectivityManager;
           import android.net.NetworkInfo;
           import android.net.http.SslError;
           import android.os.Bundle;
+          import android.view.View;
+          import android.view.ViewGroup;
+          import android.view.WindowManager;
           import android.webkit.SslErrorHandler;
           import android.webkit.WebChromeClient;
           import android.webkit.WebResourceError;
@@ -90,17 +95,30 @@ jobs:
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.widget.FrameLayout;
 
           public class MainActivity extends Activity {
               private WebView webView;
+              private FrameLayout rootLayout;
+              private View customView;
+              private WebChromeClient.CustomViewCallback customViewCallback;
               private static final String PORTAL_URL = "$PORTAL_URL";
               private static final String OFFLINE_URL = "$OFFLINE_URL";
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
+                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
+                  rootLayout = new FrameLayout(this);
+                  rootLayout.setBackgroundColor(Color.BLACK);
+
                   webView = new WebView(this);
-                  setContentView(webView);
+                  rootLayout.addView(webView, new FrameLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT,
+                      ViewGroup.LayoutParams.MATCH_PARENT
+                  ));
+                  setContentView(rootLayout);
 
                   WebSettings settings = webView.getSettings();
                   settings.setJavaScriptEnabled(true);
@@ -109,7 +127,41 @@ jobs:
                   settings.setMediaPlaybackRequiresUserGesture(false);
                   settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
 
-                  webView.setWebChromeClient(new WebChromeClient());
+                  webView.setWebChromeClient(new WebChromeClient() {
+                      @Override
+                      public void onShowCustomView(View view, CustomViewCallback callback) {
+                          if (customView != null) {
+                              callback.onCustomViewHidden();
+                              return;
+                          }
+                          customView = view;
+                          customViewCallback = callback;
+                          webView.setVisibility(View.GONE);
+                          rootLayout.addView(customView, new FrameLayout.LayoutParams(
+                              ViewGroup.LayoutParams.MATCH_PARENT,
+                              ViewGroup.LayoutParams.MATCH_PARENT
+                          ));
+                          getWindow().getDecorView().setSystemUiVisibility(
+                              View.SYSTEM_UI_FLAG_FULLSCREEN
+                              | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                              | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                          );
+                      }
+
+                      @Override
+                      public void onHideCustomView() {
+                          if (customView == null) return;
+                          rootLayout.removeView(customView);
+                          customView = null;
+                          if (customViewCallback != null) {
+                              customViewCallback.onCustomViewHidden();
+                              customViewCallback = null;
+                          }
+                          webView.setVisibility(View.VISIBLE);
+                          getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
+                      }
+                  });
+
                   webView.setWebViewClient(new WebViewClient() {
                       @Override
                       public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
@@ -148,6 +200,10 @@ jobs:
 
               @Override
               public void onBackPressed() {
+                  if (customView != null) {
+                      ((WebChromeClient) webView.getWebChromeClient()).onHideCustomView();
+                      return;
+                  }
                   String currentUrl = webView.getUrl();
                   if (currentUrl != null && currentUrl.equals(OFFLINE_URL)) {
                       super.onBackPressed();
