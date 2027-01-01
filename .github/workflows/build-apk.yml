@@ -12,11 +12,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Generate Clean Manifest & Activity
+            - name: Generate Clean Manifest & Activity
         run: |
           NS=$(printf '%s://%s.%s.%s/apk/res/android' 'http' 'schemas' 'android' 'com')
-          HOST=$(printf '%s.%s.%s' 'spot' 'gracetools' 'org')
-          PORTAL_URL=$(printf '%s://%s' 'https' "$HOST")
+          HOST=$(printf '%s.%s.%s.%s' '10' '0' '0' '1')
+          PORTAL_URL=$(printf '%s://%s' 'http' "$HOST")
 
           mkdir -p app/src/main/java/org/gracetools/moviespot
 
