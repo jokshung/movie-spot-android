@@ -12,14 +12,43 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Generate Manifest & MainActivity
+      - name: Generate Manifest, Icon & MainActivity
         run: |
           NS=$(printf '%s://%s.%s.%s/apk/res/android' 'http' 'schemas' 'android' 'com')
+          AAPT=$(printf '%s://%s.%s.%s/aapt' 'http' 'schemas' 'android' 'com')
           HOST=$(printf '%s.%s.%s.%s' '10' '0' '0' '1')
           PORTAL_URL=$(printf '%s://%s' 'http' "$HOST")
           OFFLINE_URL=$(printf '%s:///android_asset/offline.html' 'file')
 
           mkdir -p app/src/main/java/org/gracetools/moviespot
+          mkdir -p app/src/main/res/drawable
+
+          cat <<EOF > app/src/main/res/drawable/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="$NS"
+              xmlns:aapt="$AAPT"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+              <path android:pathData="M24,10 L84,10 A14,14 0 0,1 98,24 L98,84 A14,14 0 0,1 84,98 L24,98 A14,14 0 0,1 10,84 L10,24 A14,14 0 0,1 24,10 Z">
+                  <aapt:attr name="android:fillColor">
+                      <gradient
+                          android:startX="10"
+                          android:startY="10"
+                          android:endX="98"
+                          android:endY="98"
+                          android:type="linear">
+                          <item android:offset="0" android:color="#0EA5E9" />
+                          <item android:offset="1" android:color="#14B8A6" />
+                      </gradient>
+                  </aapt:attr>
+              </path>
+              <path
+                  android:fillColor="#FFFFFF"
+                  android:pathData="M43,35 L73,54 L43,73 Z" />
+          </vector>
+          EOF
 
           cat <<EOF > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
@@ -28,6 +57,8 @@ jobs:
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <application
                   android:label="Movie-Spot Cinema"
+                  android:icon="@drawable/ic_launcher"
+                  android:roundIcon="@drawable/ic_launcher"
                   android:usesCleartextTraffic="true"
                   android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
                   <activity
