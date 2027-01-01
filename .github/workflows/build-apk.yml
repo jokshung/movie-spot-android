@@ -18,13 +18,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.5'
-
-      - name: Build Debug APK
-        run: gradle assembleDebug
+      - name: Install Gradle & Build APK
+        run: |
+          wget -q https://gradle.org
+          unzip -q gradle-8.5-bin.zip -d /opt
+          /opt/gradle-8.5/bin/gradle assembleDebug
 
       - name: Upload MovieSpot APK
         uses: actions/upload-artifact@v4
