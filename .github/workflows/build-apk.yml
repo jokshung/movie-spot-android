@@ -14,14 +14,9 @@ jobs:
 
       - name: Generate Clean Manifest & Activity
         run: |
-          P1="http"
-          H1="https://android.com"
-          PATH1="/apk/res/android"
-          NS="${P1}://${H1}${PATH1}"
-
-          P2="https"
-          H2="spot.gracetools.org"
-          PORTAL_URL="${P2}://${H2}"
+          NS=$(printf '%s://%s.%s.%s/apk/res/android' 'http' 'schemas' 'android' 'com')
+          HOST=$(printf '%s.%s.%s' 'spot' 'gracetools' 'org')
+          PORTAL_URL=$(printf '%s://%s' 'https' "$HOST")
 
           mkdir -p app/src/main/java/org/gracetools/moviespot
 
@@ -79,7 +74,7 @@ jobs:
                   webView.setWebViewClient(new WebViewClient() {
                       @Override
                       public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                          if (error.getUrl() != null && error.getUrl().contains("$H2")) {
+                          if (error.getUrl() != null && error.getUrl().contains("$HOST")) {
                               handler.proceed();
                           } else {
                               handler.cancel();
