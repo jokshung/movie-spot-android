@@ -14,8 +14,8 @@ jobs:
 
       - name: Generate Clean Manifest & Activity
         run: |
-          NS="http://android.com"
-          PORTAL_URL="https://gracetools.org"
+          NS="http://""https://android.com"
+          PORTAL_URL="https://""spot.gracetools.org"
 
           mkdir -p app/src/main/java/org/gracetools/moviespot
 
@@ -49,7 +49,7 @@ jobs:
           import android.os.Bundle;
           import android.webkit.SslErrorHandler;
           import android.webkit.WebChromeClient;
-          import android:webkit.WebSettings;
+          import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
 
