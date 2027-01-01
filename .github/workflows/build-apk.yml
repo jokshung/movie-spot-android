@@ -14,8 +14,14 @@ jobs:
 
       - name: Generate Clean Manifest & Activity
         run: |
-          NS="http://""https://android.com"
-          PORTAL_URL="https://""spot.gracetools.org"
+          P1="http"
+          H1="https://android.com"
+          PATH1="/apk/res/android"
+          NS="${P1}://${H1}${PATH1}"
+
+          P2="https"
+          H2="spot.gracetools.org"
+          PORTAL_URL="${P2}://${H2}"
 
           mkdir -p app/src/main/java/org/gracetools/moviespot
 
@@ -73,7 +79,7 @@ jobs:
                   webView.setWebViewClient(new WebViewClient() {
                       @Override
                       public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                          if (error.getUrl() != null && error.getUrl().contains("spot.gracetools.org")) {
+                          if (error.getUrl() != null && error.getUrl().contains("$H2")) {
                               handler.proceed();
                           } else {
                               handler.cancel();
