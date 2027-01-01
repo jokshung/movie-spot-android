@@ -7,8 +7,8 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #1f1118 0%, #0b0b0f 65%);
-      color: #ffffff;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #0f293a 100%);
+      color: #f8fafc;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -26,125 +26,125 @@
       gap: 10px;
       font-weight: 800;
       font-size: 18px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      color: #f1f5f9;
     }
     .logo-badge {
-      background: linear-gradient(135deg, #e50914, #ff4d4d);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 14px;
-      box-shadow: 0 4px 15px rgba(229, 9, 20, 0.45);
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
     }
     .pill {
-      background: rgba(255, 193, 7, 0.14);
-      border: 1px solid rgba(255, 193, 7, 0.4);
-      color: #ffd54f;
-      padding: 5px 11px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
     .hero {
       margin: 22px 0 18px;
       text-align: center;
     }
-    .alert-box {
-      background: rgba(229, 9, 20, 0.14);
-      border: 1px solid rgba(229, 9, 20, 0.55);
-      border-radius: 14px;
+    .notice-box {
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 16px;
       padding: 16px;
       margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
     }
-    .alert-title {
+    .notice-title {
       font-size: 17px;
       font-weight: 800;
-      color: #ff6b6b;
+      color: #5eead4;
       margin-bottom: 6px;
     }
-    .alert-sub {
-      font-size: 13px;
-      color: #d1d5db;
-      line-height: 1.45;
+    .notice-sub {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
     }
     h1 {
       font-size: 25px;
-      line-height: 1.2;
-      font-weight: 900;
+      line-height: 1.25;
+      font-weight: 800;
       margin-bottom: 10px;
       color: #ffffff;
     }
     .lead {
       font-size: 14px;
-      color: #9ca3af;
-      line-height: 1.5;
-      margin-bottom: 20px;
+      color: #94a3b8;
+      line-height: 1.55;
+      margin-bottom: 22px;
     }
     .cards {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 11px;
+      margin-bottom: 24px;
       text-align: left;
     }
     .card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 14px;
     }
     .card-icon {
-      font-size: 18px;
+      font-size: 20px;
       margin-bottom: 6px;
     }
     .card-title {
       font-size: 13px;
       font-weight: 700;
-      color: #f9fafb;
-      margin-bottom: 3px;
+      color: #f1f5f9;
+      margin-bottom: 4px;
     }
     .card-desc {
-      font-size: 11.5px;
-      color: #9ca3af;
-      line-height: 1.35;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.4;
     }
     .btn {
       width: 100%;
-      background: linear-gradient(135deg, #e50914, #b91c1c);
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
       color: #ffffff;
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 15px 18px;
       font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(229, 9, 20, 0.4);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
     }
     .btn:active { transform: scale(0.98); }
     .hint {
       margin-top: 12px;
       font-size: 12px;
-      color: #6b7280;
+      color: #94a3b8;
     }
     footer {
       text-align: center;
       padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
       font-size: 12px;
-      color: #9ca3af;
+      color: #94a3b8;
       letter-spacing: 0.3px;
     }
     footer strong {
-      color: #e5e7eb;
+      color: #e2e8f0;
       font-weight: 700;
     }
   </style>
@@ -155,47 +155,47 @@
       <div class="logo-badge">MS</div>
       <span>Movie-Spot</span>
     </div>
-    <div class="pill">Offline Mode</div>
+    <div class="pill">Local Cinema</div>
   </div>
 
   <div class="hero">
-    <div class="alert-box">
-      <div class="alert-title">Please connect to Movie Network</div>
-      <div class="alert-sub">
-        Open your phone's <strong>Wi-Fi Settings</strong>, connect to the <strong>Movie-Spot Wi-Fi</strong> hotspot, and tap below to start watching.
+    <div class="notice-box">
+      <div class="notice-title">Please connect to Movie Network</div>
+      <div class="notice-sub">
+        Open your phone's <strong>Wi-Fi Settings</strong>, select the <strong>Movie-Spot Wi-Fi</strong> hotspot, and tap below to enjoy today's shows.
       </div>
     </div>
 
-    <h1>Fresh Blockbusters Posted Daily!</h1>
+    <h1>Fresh Movies Posted Daily!</h1>
     <p class="lead">
-      Don't miss today's newest Action, Series, Luganda-Translated &amp; Hollywood HD drops waiting on the local server.
+      Check in every day for new Action, Series, Luganda-Translated &amp; Hollywood HD releases ready on our local server.
     </p>
 
     <div class="cards">
       <div class="card">
         <div class="card-icon">🎬</div>
-        <div class="card-title">New Drops Every Day</div>
-        <div class="card-desc">Latest movies &amp; trending series added daily.</div>
+        <div class="card-title">Daily New Releases</div>
+        <div class="card-desc">Fresh blockbusters &amp; episodes uploaded every day.</div>
       </div>
       <div class="card">
-        <div class="card-icon">⚡</div>
-        <div class="card-title">0 MB Internet Data</div>
-        <div class="card-desc">Stream ultra-fast over local Wi-Fi with zero data cost.</div>
+        <div class="card-icon">💧</div>
+        <div class="card-title">0 MB Mobile Data</div>
+        <div class="card-desc">Watch smoothly over local Wi-Fi with zero data cost.</div>
       </div>
       <div class="card">
-        <div class="card-icon">🍿</div>
-        <div class="card-title">Zero Buffering</div>
-        <div class="card-desc">Direct NVMe server speed straight to your screen.</div>
+        <div class="card-icon">✨</div>
+        <div class="card-title">Smooth HD Playback</div>
+        <div class="card-desc">Fast local server streaming with zero buffering.</div>
       </div>
       <div class="card">
         <div class="card-icon">🎟️</div>
-        <div class="card-title">Instant Unlock</div>
-        <div class="card-desc">Quick cash vouchers or MTN MoMo / Airtel passes.</div>
+        <div class="card-title">Easy Day Passes</div>
+        <div class="card-desc">Unlock quickly with cash vouchers or Mobile Money.</div>
       </div>
     </div>
 
     <button class="btn" id="retryBtn" onclick="tryConnect()">I'm Connected — Open Cinema</button>
-    <div class="hint" id="statusText">Scanning automatically for Movie-Spot server...</div>
+    <div class="hint" id="statusText">Automatically checking for Movie-Spot Wi-Fi...</div>
   </div>
 
   <footer>
@@ -208,7 +208,7 @@
       const btn = document.getElementById("retryBtn");
       const status = document.getElementById("statusText");
       btn.textContent = "Connecting to Movie Network...";
-      status.textContent = "Checking local cinema server...";
+      status.textContent = "Opening local cinema server...";
       window.location.href = portalUrl;
     }
 
