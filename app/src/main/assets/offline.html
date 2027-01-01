@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Movie-Spot Cinema</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1f1118 0%, #0b0b0f 65%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 20px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, #e50914, #ff4d4d);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 4px 15px rgba(229, 9, 20, 0.45);
+    }
+    .pill {
+      background: rgba(255, 193, 7, 0.14);
+      border: 1px solid rgba(255, 193, 7, 0.4);
+      color: #ffd54f;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .hero {
+      margin: 22px 0 18px;
+      text-align: center;
+    }
+    .alert-box {
+      background: rgba(229, 9, 20, 0.14);
+      border: 1px solid rgba(229, 9, 20, 0.55);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .alert-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ff6b6b;
+      margin-bottom: 6px;
+    }
+    .alert-sub {
+      font-size: 13px;
+      color: #d1d5db;
+      line-height: 1.45;
+    }
+    h1 {
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .lead {
+      font-size: 14px;
+      color: #9ca3af;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .card-icon {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f9fafb;
+      margin-bottom: 3px;
+    }
+    .card-desc {
+      font-size: 11.5px;
+      color: #9ca3af;
+      line-height: 1.35;
+    }
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #e50914, #b91c1c);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(229, 9, 20, 0.4);
+    }
+    .btn:active { transform: scale(0.98); }
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    footer {
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      color: #9ca3af;
+      letter-spacing: 0.3px;
+    }
+    footer strong {
+      color: #e5e7eb;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo-badge">MS</div>
+      <span>Movie-Spot</span>
+    </div>
+    <div class="pill">Offline Mode</div>
+  </div>
+
+  <div class="hero">
+    <div class="alert-box">
+      <div class="alert-title">Please connect to Movie Network</div>
+      <div class="alert-sub">
+        Open your phone's <strong>Wi-Fi Settings</strong>, connect to the <strong>Movie-Spot Wi-Fi</strong> hotspot, and tap below to start watching.
+      </div>
+    </div>
+
+    <h1>Fresh Blockbusters Posted Daily!</h1>
+    <p class="lead">
+      Don't miss today's newest Action, Series, Luganda-Translated &amp; Hollywood HD drops waiting on the local server.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <div class="card-title">New Drops Every Day</div>
+        <div class="card-desc">Latest movies &amp; trending series added daily.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">0 MB Internet Data</div>
+        <div class="card-desc">Stream ultra-fast over local Wi-Fi with zero data cost.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🍿</div>
+        <div class="card-title">Zero Buffering</div>
+        <div class="card-desc">Direct NVMe server speed straight to your screen.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎟️</div>
+        <div class="card-title">Instant Unlock</div>
+        <div class="card-desc">Quick cash vouchers or MTN MoMo / Airtel passes.</div>
+      </div>
+    </div>
+
+    <button class="btn" id="retryBtn" onclick="tryConnect()">I'm Connected — Open Cinema</button>
+    <div class="hint" id="statusText">Scanning automatically for Movie-Spot server...</div>
+  </div>
+
+  <footer>
+    Powered by <strong>Starchys Engineering</strong>
+  </footer>
+
+  <script>
+    const portalUrl = "http://" + "10.0.0.1";
+    function tryConnect() {
+      const btn = document.getElementById("retryBtn");
+      const status = document.getElementById("statusText");
+      btn.textContent = "Connecting to Movie Network...";
+      status.textContent = "Checking local cinema server...";
+      window.location.href = portalUrl;
+    }
+
+    setInterval(function() {
+      fetch(portalUrl + "/?ping=" + Date.now(), { mode: "no-cors", cache: "no-store" })
+        .then(function() {
+          window.location.href = portalUrl;
+        })
+        .catch(function() {});
+    }, 4000);
+  </script>
+</body>
+</html>
