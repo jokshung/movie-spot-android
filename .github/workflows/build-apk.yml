@@ -12,7 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-            - name: Generate Clean Manifest & Activity
+      - name: Generate Clean Manifest & Activity
         run: |
           NS=$(printf '%s://%s.%s.%s/apk/res/android' 'http' 'schemas' 'android' 'com')
           HOST=$(printf '%s.%s.%s.%s' '10' '0' '0' '1')
@@ -74,11 +74,7 @@ jobs:
                   webView.setWebViewClient(new WebViewClient() {
                       @Override
                       public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-                          if (error.getUrl() != null && error.getUrl().contains("$HOST")) {
-                              handler.proceed();
-                          } else {
-                              handler.cancel();
-                          }
+                          handler.proceed();
                       }
                   });
 
