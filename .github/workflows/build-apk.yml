@@ -12,11 +12,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Generate Clean Manifest & Activity
+      - name: Generate Manifest & MainActivity
         run: |
           NS=$(printf '%s://%s.%s.%s/apk/res/android' 'http' 'schemas' 'android' 'com')
           HOST=$(printf '%s.%s.%s.%s' '10' '0' '0' '1')
           PORTAL_URL=$(printf '%s://%s' 'http' "$HOST")
+          OFFLINE_URL=$(printf '%s:///android_asset/offline.html' 'file')
 
           mkdir -p app/src/main/java/org/gracetools/moviespot
 
@@ -46,16 +47,23 @@ jobs:
           package org.gracetools.moviespot;
 
           import android.app.Activity;
+          import android.content.Context;
+          import android.net.ConnectivityManager;
+          import android.net.NetworkInfo;
           import android.net.http.SslError;
           import android.os.Bundle;
           import android.webkit.SslErrorHandler;
           import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceError;
+          import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
 
           public class MainActivity extends Activity {
               private WebView webView;
+              private static final String PORTAL_URL = "$PORTAL_URL";
+              private static final String OFFLINE_URL = "$OFFLINE_URL";
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -68,7 +76,7 @@ jobs:
                   settings.setDomStorageEnabled(true);
                   settings.setDatabaseEnabled(true);
                   settings.setMediaPlaybackRequiresUserGesture(false);
-                  settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+                  settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
 
                   webView.setWebChromeClient(new WebChromeClient());
                   webView.setWebViewClient(new WebViewClient() {
@@ -76,14 +84,43 @@ jobs:
                       public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
                           handler.proceed();
                       }
+
+                      @Override
+                      public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                          if (request.isForMainFrame()) {
+                              view.loadUrl(OFFLINE_URL);
+                          }
+                      }
+
+                      @Override
+                      @SuppressWarnings("deprecation")
+                      public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                          if (failingUrl != null && failingUrl.startsWith(PORTAL_URL)) {
+                              view.loadUrl(OFFLINE_URL);
+                          }
+                      }
                   });
 
-                  webView.loadUrl("$PORTAL_URL");
+                  if (isNetworkAvailable()) {
+                      webView.loadUrl(PORTAL_URL);
+                  } else {
+                      webView.loadUrl(OFFLINE_URL);
+                  }
+              }
+
+              private boolean isNetworkAvailable() {
+                  ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                  if (cm == null) return false;
+                  NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+                  return activeNetwork != null && activeNetwork.isConnected();
               }
 
               @Override
               public void onBackPressed() {
-                  if (webView.canGoBack()) {
+                  String currentUrl = webView.getUrl();
+                  if (currentUrl != null && currentUrl.equals(OFFLINE_URL)) {
+                      super.onBackPressed();
+                  } else if (webView.canGoBack()) {
                       webView.goBack();
                   } else {
                       super.onBackPressed();
