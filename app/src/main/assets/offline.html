@@ -202,22 +202,29 @@
     Powered by <strong>Starchys Engineering</strong>
   </footer>
 
-  <script>
+    <script>
     const portalUrl = "http://" + "10.0.0.1";
     function tryConnect() {
       const btn = document.getElementById("retryBtn");
       const status = document.getElementById("statusText");
       btn.textContent = "Connecting to Movie Network...";
-      status.textContent = "Opening local cinema server...";
+      status.textContent = "Checking local cinema server...";
       window.location.href = portalUrl;
     }
 
     setInterval(function() {
-      fetch(portalUrl + "/?ping=" + Date.now(), { mode: "no-cors", cache: "no-store" })
-        .then(function() {
-          window.location.href = portalUrl;
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), 2000);
+      fetch(portalUrl + "/?ping=" + Date.now(), { cache: "no-store", signal: controller.signal })
+        .then(function(res) {
+          clearTimeout(id);
+          if (res.ok) {
+            window.location.href = portalUrl;
+          }
         })
-        .catch(function() {});
+        .catch(function() {
+          clearTimeout(id);
+        });
     }, 4000);
   </script>
 </body>
