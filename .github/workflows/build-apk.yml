@@ -12,7 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Generate Manifest, Icon & Fullscreen MainActivity
+      - name: Generate Manifest, Icon & MainActivity
         run: |
           NS=$(printf '%s://%s.%s.%s/apk/res/android' 'http' 'schemas' 'android' 'com')
           AAPT=$(printf '%s://%s.%s.%s/aapt' 'http' 'schemas' 'android' 'com')
@@ -79,10 +79,7 @@ jobs:
           package org.gracetools.moviespot;
 
           import android.app.Activity;
-          import android.content.Context;
           import android.graphics.Color;
-          import android.net.ConnectivityManager;
-          import android.net.NetworkInfo;
           import android.net.http.SslError;
           import android.os.Bundle;
           import android.view.View;
@@ -92,6 +89,7 @@ jobs:
           import android.webkit.WebChromeClient;
           import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
@@ -111,9 +109,10 @@ jobs:
                   getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
                   rootLayout = new FrameLayout(this);
-                  rootLayout.setBackgroundColor(Color.BLACK);
+                  rootLayout.setBackgroundColor(Color.parseColor("#0f172a"));
 
                   webView = new WebView(this);
+                  webView.setBackgroundColor(Color.parseColor("#0f172a"));
                   rootLayout.addView(webView, new FrameLayout.LayoutParams(
                       ViewGroup.LayoutParams.MATCH_PARENT,
                       ViewGroup.LayoutParams.MATCH_PARENT
@@ -124,6 +123,8 @@ jobs:
                   settings.setJavaScriptEnabled(true);
                   settings.setDomStorageEnabled(true);
                   settings.setDatabaseEnabled(true);
+                  settings.setAllowFileAccess(true);
+                  settings.setAllowContentAccess(true);
                   settings.setMediaPlaybackRequiresUserGesture(false);
                   settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
 
@@ -170,7 +171,16 @@ jobs:
 
                       @Override
                       public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                          if (request.isForMainFrame()) {
+                          if (request != null && request.isForMainFrame()) {
+                              view.stopLoading();
+                              view.loadUrl(OFFLINE_URL);
+                          }
+                      }
+
+                      @Override
+                      public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
+                          if (request != null && request.isForMainFrame() && errorResponse.getStatusCode() >= 500) {
+                              view.stopLoading();
                               view.loadUrl(OFFLINE_URL);
                           }
                       }
@@ -179,23 +189,13 @@ jobs:
                       @SuppressWarnings("deprecation")
                       public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
                           if (failingUrl != null && failingUrl.startsWith(PORTAL_URL)) {
+                              view.stopLoading();
                               view.loadUrl(OFFLINE_URL);
                           }
                       }
                   });
 
-                  if (isNetworkAvailable()) {
-                      webView.loadUrl(PORTAL_URL);
-                  } else {
-                      webView.loadUrl(OFFLINE_URL);
-                  }
-              }
-
-              private boolean isNetworkAvailable() {
-                  ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-                  if (cm == null) return false;
-                  NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
-                  return activeNetwork != null && activeNetwork.isConnected();
+                  webView.loadUrl(OFFLINE_URL);
               }
 
               @Override
